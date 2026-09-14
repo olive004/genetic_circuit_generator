@@ -40,12 +40,15 @@ def gibbs_K(E):
 
 
 def gibbs_K_cal(E):
-    """ Translate interaction binding energy (kcal) to the
-    equilibrium rate of binding.
+    """ Translate interaction binding energy E (kcal) to the
+    equilibrium rate of binding. Since RT is in cal/mol, 
+    we multiply E by 1000 to convert to cal/mol.
+    
     AG = - RT ln(K)
     AG = - RT ln(kb/kd)
     K = e^(- G / RT)
     """
+    E = E * 1000
     K = jnp.exp(jnp.divide(-E, SCIENTIFIC['RT_cal']))
     return K
 
